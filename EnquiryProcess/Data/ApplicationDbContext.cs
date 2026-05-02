@@ -11,5 +11,6 @@ namespace EnquiryProcess.Data
         }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<StudentEnquiry> StudentEnquiries { get; set; }
     }
 }

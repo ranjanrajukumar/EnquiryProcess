@@ -1,37 +1,119 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var userName = Context.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
     <title>@ViewData["Title"]</title>
 
-    <!-- ✅ Common CSS -->
     <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <link href="~/css/site.css" rel="stylesheet" />
-
 </head>
-<body>
 
-    <!-- ✅ Header (Optional) -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">My App</a>
-        </div>
-    </nav>
+<body class="d-flex flex-column min-vh-100">
 
-    <!-- ✅ Main Content -->
-    <div class="container mt-4">
-        @RenderBody()
+    <div class="page-wrapper">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="#">My App</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    <!-- LEFT MENU -->
+                    <ul class="navbar-nav me-auto">
+
+                        <!-- STUDENT -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   data-bs-toggle="dropdown">
+                                Student
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <!-- ✅ FIXED LINK -->
+                                <li>
+                                    <a class="dropdown-item"
+                                           asp-controller="StudentEnquiry"
+                                           asp-action="Create">
+                                        Enquiry
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        Registration
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        Admission
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Hostel</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Employee</a>
+                        </li>
+
+                    </ul>
+
+                    <!-- RIGHT SIDE -->
+                    <ul class="navbar-nav">
+
+                        @if (!string.IsNullOrEmpty(userName))
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link text-white">👤 @userName</span>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                       asp-controller="Account"
+                                       asp-action="Logout">
+                                    Logout
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- CONTENT -->
+        <main class="flex-grow-1">
+            <div class="container-fluid px-0">
+                @RenderBody()
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-dark text-white text-center py-3 mt-auto">
+            © @DateTime.Now.Year - My Application
+        </footer>
+
     </div>
 
-    <!-- ✅ Common JS -->
     <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js"></script>
-
-    <!-- Validation -->
-    <partial name="_ValidationScriptsPartial" />
-
-    <!-- Page Specific Scripts -->
-    @RenderSection("Scripts", required: false)
 
 </body>
 </html>

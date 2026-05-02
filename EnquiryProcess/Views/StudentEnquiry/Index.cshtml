@@ -1,0 +1,46 @@
+﻿@model IEnumerable<StudentEnquiry>
+
+@{
+    ViewData["Title"] = "Enquiry List";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h4>Student Enquiries</h4>
+    <a asp-action="Create" class="btn btn-primary">+ New Enquiry</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Enquiry No</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Status</th>
+            <th width="180">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EnquiryId</td>
+                <td>@item.EnquiryNo</td>
+                <td>@item.StudentName</td>
+                <td>@item.Mobile</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.EnquiryId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.EnquiryId"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this record?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

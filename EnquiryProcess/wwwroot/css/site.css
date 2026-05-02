@@ -1,31 +1,147 @@
+/* ===== BASE FONT ===== */
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+/* ===== RESET ===== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
-
+/* ===== FLEX LAYOUT ===== */
 body {
-  margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+main {
+    flex: 1;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* ===== INPUT FOCUS ===== */
+.btn:focus,
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+}
+
+/* ===== NAVBAR ===== */
+.navbar .nav-link {
+    font-weight: 500;
+}
+
+    .navbar .nav-link:hover {
+        color: #ffc107;
+    }
+
+/* ===== DROPDOWN ===== */
+.dropdown-menu {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-item:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+/* ===== FULL WIDTH FIX ===== */
+.erp-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    background: #f5f5f5;
+}
+
+/* ===== HEADER (NO BORDER) ===== */
+.erp-header {
+   /* background: #0d6efd;
+    color: #fff;
+    padding: 8px 12px;
+    border: none;
+    box-shadow: none;*/
+}
+
+    .erp-header h5 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+/* ===== TABS ===== */
+.erp-tabs {
+    background: #e9ecef;
+    border-bottom: none; /* remove border line */
+}
+
+    .erp-tabs .nav-link {
+        border: none;
+        color: #000;
+        font-weight: 600;
+        padding: 6px 12px;
+    }
+
+        .erp-tabs .nav-link.active {
+            background: #0d6efd;
+            color: #fff;
+        }
+
+/* ===== REMOVE DEFAULT TAB BORDER ===== */
+.nav-tabs {
+    border-bottom: none;
+}
+
+.tab-content {
+    border: none;
+}
+
+/* ===== CONTENT (NO BOX BORDER) ===== */
+.erp-content {
+    background: #fff;
+    padding: 12px;
+    border: none; /* IMPORTANT */
+    box-shadow: none; /* IMPORTANT */
+}
+
+/* ===== GRID FIX (REMOVE SIDE GAPS) ===== */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+[class*="col-"] {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+/* ===== FOOTER BUTTON AREA ===== */
+.erp-footer {
+    margin-top: 10px;
+}
+
+/* ===== OPTIONAL CLEAN UI ===== */
+body {
+    overflow-x: hidden;
 }

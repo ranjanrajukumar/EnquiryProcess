@@ -1,0 +1,132 @@
+﻿@model StudentEnquiry
+
+@{
+    ViewData["Title"] = "Student Enquiry";
+}
+
+<!-- ❌ REMOVE container/card -->
+
+<div class="erp-wrapper">
+
+    <!-- HEADER -->
+    <div class="erp-header">
+        <h5>Enquiry</h5>
+    </div>
+
+    <!-- 🔷 TABS -->
+    <ul class="nav nav-tabs erp-tabs">
+
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#student">
+                Student Detail
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#parent">
+                Parent Detail
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#qualification">
+                Qualification
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#fee">
+                Fee
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#search">
+                Search
+            </button>
+        </li>
+
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#result">
+                Search Result
+            </button>
+        </li>
+
+    </ul>
+
+    <!-- 🔷 CONTENT -->
+    <div class="tab-content erp-content">
+
+        <!-- STUDENT -->
+        <div class="tab-pane fade show active" id="student">
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <label>Student Name</label>
+                    <input asp-for="StudentName" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Mobile</label>
+                    <input asp-for="Mobile" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Status</label>
+                    <select asp-for="Status" class="form-control">
+                        <option>Registered</option>
+                        <option>Pending</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PARENT -->
+        <div class="tab-pane fade" id="parent">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Father Name</label>
+                    <input asp-for="FatherName" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label>Mother Name</label>
+                    <input asp-for="MotherName" class="form-control" />
+                </div>
+            </div>
+        </div>
+
+        <!-- QUALIFICATION -->
+        <div class="tab-pane fade" id="qualification">
+            <input class="form-control" placeholder="Qualification Details" />
+        </div>
+
+        <!-- FEE -->
+        <div class="tab-pane fade" id="fee">
+            <input class="form-control" placeholder="Fee Details" />
+        </div>
+
+        <!-- SEARCH -->
+        <div class="tab-pane fade" id="search">
+            <input class="form-control" placeholder="Search..." />
+        </div>
+
+        <!-- RESULT -->
+        <div class="tab-pane fade" id="result">
+            <p>No records...</p>
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="erp-footer text-center">
+        <button class="btn btn-primary">New Entry</button>
+        <button class="btn btn-warning">Edit</button>
+        <button class="btn btn-danger">Delete</button>
+        <button class="btn btn-success">Save</button>
+    </div>
+
+</div>
