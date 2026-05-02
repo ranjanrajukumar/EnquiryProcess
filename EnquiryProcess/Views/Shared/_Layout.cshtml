@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div style="background-color:lightblue; padding:10px;">
+        <h2>EnquiryProcess</h2>
+
+        @if (Context.Session.GetString("UserName") != null)
+        {
+            <span>Welcome, @Context.Session.GetString("UserName")</span>
+            <a href="/Account/Logout" style="margin-left:20px;">Logout</a>
+        }
+    </div>
+
+    <!-- BODY -->
+    <div>
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <div style="background-color:lightgray; padding:10px; margin-top:20px;">
+        <p>© 2026 - EnquiryProcess</p>
+    </div>
+
+</body>
+</html>
