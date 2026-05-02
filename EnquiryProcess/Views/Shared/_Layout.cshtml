@@ -1,30 +1,37 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8" />
     <title>@ViewData["Title"]</title>
+
+    <!-- ✅ Common CSS -->
+    <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+
 </head>
 <body>
 
-    <!-- HEADER -->
-    <div style="background-color:lightblue; padding:10px;">
-        <h2>EnquiryProcess</h2>
+    <!-- ✅ Header (Optional) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">My App</a>
+        </div>
+    </nav>
 
-        @if (Context.Session.GetString("UserName") != null)
-        {
-            <span>Welcome, @Context.Session.GetString("UserName")</span>
-            <a href="/Account/Logout" style="margin-left:20px;">Logout</a>
-        }
-    </div>
-
-    <!-- BODY -->
-    <div>
+    <!-- ✅ Main Content -->
+    <div class="container mt-4">
         @RenderBody()
     </div>
 
-    <!-- FOOTER -->
-    <div style="background-color:lightgray; padding:10px; margin-top:20px;">
-        <p>© 2026 - EnquiryProcess</p>
-    </div>
+    <!-- ✅ Common JS -->
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+
+    <!-- Validation -->
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Page Specific Scripts -->
+    @RenderSection("Scripts", required: false)
 
 </body>
 </html>

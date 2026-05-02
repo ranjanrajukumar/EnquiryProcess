@@ -10,6 +10,8 @@
     <Folder Include="Helpers\" />
     <Folder Include="Middleware\" />
     <Folder Include="Models\DTOs\" />
+    <Folder Include="wwwroot\lib\bootstrap\css\" />
+    <Folder Include="wwwroot\lib\bootstrap\js\" />
   </ItemGroup>
 
   <ItemGroup>
